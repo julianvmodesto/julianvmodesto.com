@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{{ if .IsHome }}Blog — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+    {{- with .Description }}
+    <meta name="description" content="{{ . | plainify | chomp }}">
+    {{- else }}
+    <meta name="description" content="{{ .Site.Title }} blog">
+    {{- end }}
+    <meta name="robots" content="index, follow">
+    {{- with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">
+    {{- end }}
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
+        padding-block: 3rem 4rem;
+        padding-inline: 1.5rem;
+        font-family: Georgia, serif;
+        font-size: 1.125rem;
+        line-height: 1.65;
+      }
+
+      header,
+      main {
+        max-inline-size: 38rem;
+        margin-inline: auto;
+      }
+
+      header {
+        margin-block-end: 2.5rem;
+      }
+
+      header nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: normal;
+        line-height: 1.25;
+        margin-block: 0 0.5rem;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        font-weight: normal;
+        line-height: 1.3;
+        margin-block: 2rem 0.75rem;
+      }
+
+      h3 {
+        font-size: 1.125rem;
+        font-weight: normal;
+        font-style: italic;
+        margin-block: 1.5rem 0.5rem;
+      }
+
+      time {
+        opacity: 0.65;
+        font-size: 0.9rem;
+      }
+
+      .meta {
+        margin-block: 0 2rem;
+      }
+
+      ul.posts {
+        list-style: none;
+        margin-block: 1.5rem 0;
+        margin-inline: 0;
+        padding: 0;
+      }
+
+      ul.posts li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+        margin-block: 0.75rem;
+      }
+
+      ul.posts time {
+        font-variant-numeric: tabular-nums;
+      }
+
+      article ul,
+      article ol {
+        padding-inline-start: 1.5rem;
+      }
+
+      article li {
+        margin-block: 0.35rem;
+      }
+
+      blockquote {
+        margin-inline: 0;
+        padding-inline-start: 1rem;
+        border-inline-start: 2px solid currentColor;
+        opacity: 0.85;
+      }
+
+      pre,
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.875em;
+      }
+
+      pre {
+        overflow-x: auto;
+        padding: 1rem;
+        border: 1px solid currentColor;
+      }
+
+      img {
+        max-inline-size: 100%;
+        block-size: auto;
+      }
+    </style>
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": { "href_matches": "/*" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9Z6ED1Z0G"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-W9Z6ED1Z0G');
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="/">home</a></li>
+          <li><a href="/blog/">blog</a></li>
+          <li><a href="/now">now</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+  </body>
+</html>

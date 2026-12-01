@@ -32,6 +32,6 @@ export default defineConfig({
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         gracefulShutdown: { signal: 'SIGTERM', timeout: 5000 },
-        timeout: 60_000,
+        timeout: 120_000,
       },
 });

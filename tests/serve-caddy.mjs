@@ -4,7 +4,15 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const port = process.env.TEST_PORT || '8080';
+const imageName = 'julianvmodesto-test';
 const containerName = `julianvmodesto-test-caddy-${process.pid}`;
+
+const build = spawnSync('docker', ['build', '-t', imageName, rootDir], {
+  stdio: 'inherit',
+});
+if (build.status !== 0) {
+  process.exit(build.status ?? 1);
+}
 
 const child = spawn(
   'docker',
@@ -17,11 +25,7 @@ const child = spawn(
     `PORT=${port}`,
     '-p',
     `127.0.0.1:${port}:${port}`,
-    '-v',
-    `${resolve(rootDir, 'Caddyfile')}:/etc/caddy/Caddyfile:ro`,
-    '-v',
-    `${resolve(rootDir, 'static')}:/site:ro`,
-    'caddy:2-alpine',
+    imageName,
   ],
   { stdio: 'inherit' },
 );

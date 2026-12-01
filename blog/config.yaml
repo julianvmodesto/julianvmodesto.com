@@ -1,6 +1,3 @@
-baseURL: "//www.julianvmodesto.com/blog/"
-relativeURLs: true
-canonifyURLs: true
-languagecode: en-us
-title: julianvmodesto
-theme: ezhil
+baseURL: "https://www.julianvmodesto.com/blog/"
+languageCode: en-US
+title: Julian V. Modesto
