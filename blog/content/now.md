@@ -1,5 +1,5 @@
 ---
-title: What I'm Doing Right Now
+title: What I'm doing /now
 date: 2021-06-08
 description: |
   A nownownow page.
