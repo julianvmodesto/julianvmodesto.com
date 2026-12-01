@@ -42,4 +42,4 @@ description: Short summary.
 
 ## Deployment
 
-Pushes to `master` run the Playwright test suite via `.github/workflows/test.yml` and, on success, build with BuildKit, push to Artifact Registry (`us-central1-docker.pkg.dev/julian-modesto/julianvmodesto-web`), and deploy to Cloud Run via `.github/workflows/cloud-run.yml`.
+Pushes to `main` run the Playwright test suite via `.github/workflows/test.yml` and, on success, build with BuildKit, push to Artifact Registry (`us-central1-docker.pkg.dev/julian-modesto/julianvmodesto-web`), and deploy to Cloud Run via `.github/workflows/cloud-run.yml`.
