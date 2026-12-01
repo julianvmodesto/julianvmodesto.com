@@ -1,13 +1,61 @@
 <!DOCTYPE html>
-<html lang="en-US" >
+<html lang="en-US">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Julian V. Modesto</title>
-    <meta name="description" content="Julian V. Modesto personal website"/>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="keywords" content="julianvmodesto"/>
-    <meta name="robots" content="index, follow"/>
-    <meta name="language" content="English"/>
+    <meta name="description" content="Julian V. Modesto personal website">
+    <meta name="robots" content="index, follow">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-block-size: 100vh;
+        min-block-size: 100dvh;
+      }
+
+      main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Georgia, serif;
+        font-size: 2em;
+      }
+
+      h1 {
+        font-size: inherit;
+        font-weight: inherit;
+        margin: 0;
+      }
+
+      ul {
+        list-style: none;
+        margin-block: 0.5em 0;
+        margin-inline: 0;
+        padding: 0;
+      }
+
+      li {
+        margin-block: 0.25em;
+      }
+    </style>
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": { "href_matches": "/*" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9Z6ED1Z0G"></script>
     <script>
@@ -19,10 +67,10 @@
     </script>
   </head>
   <body>
-    <div id="container">
-      <main>
-        <section>
-          hi, i'm julian
+    <main>
+      <section>
+        <h1>hi, i'm julian</h1>
+        <nav aria-label="Links">
           <ul>
             <li><a href="https://github.com/julianvmodesto">github</a></li>
             <li><a href="https://www.linkedin.com/in/julianvmodesto">linkedin</a></li>
@@ -30,45 +78,12 @@
             <li><a href="https://open.spotify.com/user/em37ib">spotify</a></li>
             <li><a href="https://www.last.fm/user/julianvmodesto">last.fm</a></li>
             <li><a href="https://www.goodreads.com/julianvmodesto">goodreads</a></li>
-            <li><a href="https://www.julianvmodesto.com/blog">blog</a></li>
-            <li><a href="https://www.julianvmodesto.com/now">now</a></li>
+            <li><a href="/blog">blog</a></li>
+            <li><a href="/now">now</a></li>
             <li><a href="mailto:julianvmodesto@gmail.com">email</a></li>
           </ul>
-        </section>
-      </main>
-    </div>
+        </nav>
+      </section>
+    </main>
   </body>
-  <footer>
-    <style>
-      body {
-        display:flex;
-        flex-direction:column;
-        justify-content:center;
-        min-height:100vh;
-      }
-
-      #container,
-      main {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      main {
-        font: Georgia, serif;
-        font-size: 2em;
-      }
-
-      ul {
-        list-style: none;
-        margin-top: 0.5em;
-        margin: 0;
-        padding: 0;
-      }
-
-      li {
-        margin: 0.25em 0;
-      }
-    </style>
-  </footer>
 </html>
