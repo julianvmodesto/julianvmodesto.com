@@ -33,6 +33,7 @@ test('renders semantic HTML and navigation on /blog/', async ({ page }) => {
     'content',
     'light dark',
   );
+  await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale');
   await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
     'href',
     '/blog/index.xml',

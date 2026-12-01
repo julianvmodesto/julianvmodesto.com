@@ -56,6 +56,7 @@ test('renders semantic HTML, metadata, and speculation rules', async ({ page }) 
     'content',
     'light dark',
   );
+  await expect(page.locator('meta[name="text-scale"]')).toHaveAttribute('content', 'scale');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
     'https://www.julianvmodesto.com/',
