@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
     {{- $pageTitle := cond .IsHome (printf "Blog — %s" .Site.Title) (printf "%s — %s" .Title .Site.Title) }}
     {{- $pageDesc := cond (ne .Description "") (.Description | plainify | chomp) (printf "%s blog" .Site.Title) }}
@@ -18,6 +19,12 @@
     <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">
     {{- end }}
     <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+
       :root {
         color-scheme: light dark;
       }
@@ -50,6 +57,12 @@
         list-style: none;
         margin: 0;
         padding: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
       }
 
       h1 {
@@ -99,6 +112,16 @@
 
       ul.posts time {
         font-variant-numeric: tabular-nums;
+      }
+
+      article {
+        overflow-wrap: break-word;
+      }
+
+      article p,
+      article li,
+      article blockquote {
+        text-wrap: pretty;
       }
 
       article ul,
