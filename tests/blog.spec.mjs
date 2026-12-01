@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('serves blog, now rewrite, and RSS feed with security headers', async ({ request }) => {
-  for (const path of ['/blog/', '/now']) {
+  for (const path of ['/blog/', '/now', '/now/']) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     const headers = response.headers();

@@ -5,7 +5,7 @@ description: |
   A nownownow page.
 ---
 
-_This is a [now](http://nownownow.com/about) page._
+_This is a [now](https://nownownow.com/about) page._
 
 ## What I'm reading
 
