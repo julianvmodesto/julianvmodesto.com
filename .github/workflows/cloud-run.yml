@@ -22,9 +22,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        submodules: recursive
+      uses: actions/checkout@v7
 
     - name: 'Authenticate to Google Cloud'
       uses: 'google-github-actions/auth@v3'
@@ -33,7 +31,7 @@ jobs:
         service_account: 'julianvmodesto-web-run-release@julian-modesto.iam.gserviceaccount.com'
         
     # Setup gcloud CLI
-    - uses: google-github-actions/setup-gcloud@v0
+    - uses: google-github-actions/setup-gcloud@v3
       with:
         project_id: julian-modesto
 
