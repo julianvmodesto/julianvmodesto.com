@@ -35,12 +35,18 @@ jobs:
       with:
         project_id: julian-modesto
 
-    # Build and push image to Artifact Registry
-    - name: Build
+    # Configure Docker for Artifact Registry
+    - name: Configure Docker
+      run: gcloud auth configure-docker "$RUN_REGION-docker.pkg.dev" --quiet
+
+    # Build and push image to Artifact Registry using BuildKit
+    - name: Build and push
+      env:
+        DOCKER_BUILDKIT: 1
       run: |-
-        gcloud builds submit \
-          --quiet \
-          --tag "$RUN_REGION-docker.pkg.dev/$PROJECT_ID/$SERVICE_NAME/$SERVICE_NAME:$GITHUB_SHA"
+        IMAGE="$RUN_REGION-docker.pkg.dev/$PROJECT_ID/$SERVICE_NAME/$SERVICE_NAME:$GITHUB_SHA"
+        docker build -t "$IMAGE" .
+        docker push "$IMAGE"
 
     # Deploy image to Cloud Run
     - name: Deploy
