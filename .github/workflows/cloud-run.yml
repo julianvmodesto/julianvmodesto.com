@@ -12,8 +12,12 @@ env:
   SERVICE_NAME: julianvmodesto-web
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   setup-build-deploy:
     name: Setup, Build, and Deploy
+    needs: test
     runs-on: ubuntu-latest
     # Add "id-token" with the intended permissions.
     permissions:

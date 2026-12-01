@@ -30,6 +30,14 @@ test('serves custom 404 page for unknown paths', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog/');
 });
 
+test('serves robots.txt pointing to blog sitemap', async ({ request }) => {
+  const response = await request.get('/robots.txt');
+  expect(response.status()).toBe(200);
+  const body = await response.text();
+  expect(body).toContain('User-agent: *');
+  expect(body).toContain('Sitemap: https://www.julianvmodesto.com/blog/sitemap.xml');
+});
+
 test('renders semantic HTML, metadata, and speculation rules', async ({ page }) => {
   await page.goto('/');
 
@@ -38,6 +46,15 @@ test('renders semantic HTML, metadata, and speculation rules', async ({ page }) 
     'content',
     'light dark',
   );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.julianvmodesto.com/',
+  );
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    'Julian V. Modesto',
+  );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
 
   const speculationText = await page
     .locator('script[type="speculationrules"]')

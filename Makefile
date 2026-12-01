@@ -12,9 +12,6 @@ run: bake_image push_image
 		--platform managed \
 		--region us-central1
 
-deploy: bake_image push_image
-	kustomize build | kubectl apply -f -
-
 clean:
 	gcloud run revisions list \
 		--platform managed \

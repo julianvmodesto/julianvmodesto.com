@@ -4,13 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>{{ if .IsHome }}Blog — {{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
-    {{- with .Description }}
-    <meta name="description" content="{{ . | plainify | chomp }}">
-    {{- else }}
-    <meta name="description" content="{{ .Site.Title }} blog">
-    {{- end }}
+    {{- $pageTitle := cond .IsHome (printf "Blog — %s" .Site.Title) (printf "%s — %s" .Title .Site.Title) }}
+    {{- $pageDesc := cond (ne .Description "") (.Description | plainify | chomp) (printf "%s blog" .Site.Title) }}
+    <title>{{ $pageTitle }}</title>
+    <meta name="description" content="{{ $pageDesc }}">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:description" content="{{ $pageDesc }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
     {{- with .OutputFormats.Get "rss" }}
     <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .RelPermalink }}">
     {{- end }}
