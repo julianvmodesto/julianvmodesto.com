@@ -63,6 +63,11 @@ test('renders semantic HTML on /now', async ({ page }) => {
   await page.goto('/now');
 
   await expect(page).toHaveTitle("What I'm doing /now — Julian V. Modesto");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.julianvmodesto.com/blog/now/',
+  );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What I'm doing /now");
   await expect(page.locator('article time')).toHaveAttribute('datetime', '2021-06-08');
   await expect(page.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
