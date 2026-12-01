@@ -1,13 +1,14 @@
+IMAGE ?= us-central1-docker.pkg.dev/julian-modesto/julianvmodesto-web/julianvmodesto-web
 
 bake_image:
-	docker build -t gcr.io/julian-modesto/caddy .
+	docker build -t $(IMAGE) .
 
 push_image:
-	docker push gcr.io/julian-modesto/caddy
+	docker push $(IMAGE)
 
 run: bake_image push_image
 	gcloud run deploy julianvmodesto-web \
-		--image gcr.io/julian-modesto/caddy \
+		--image $(IMAGE) \
 		--platform managed \
 		--region us-central1
 

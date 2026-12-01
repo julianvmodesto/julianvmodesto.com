@@ -10,7 +10,6 @@ test('serves expected Caddy security and caching headers', async ({ request }) =
   expect(response.status()).toBe(200);
 
   const headers = response.headers();
-  expect(headers['strict-transport-security']).toBe('max-age=31536000; includeSubDomains');
   expect(headers['x-content-type-options']).toBe('nosniff');
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['content-security-policy']).toBe(

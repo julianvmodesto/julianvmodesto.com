@@ -21,9 +21,6 @@
 	header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 
 	header {
-		# enforce HTTPS for 1 year
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-
 		# disable clients from sniffing the media type
 		X-Content-Type-Options nosniff
 
