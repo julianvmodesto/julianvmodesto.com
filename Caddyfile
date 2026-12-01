@@ -1,51 +1,59 @@
 {
-  email julianvmodesto@gmail.com
-  http_port {$PORT}
-  auto_https off
+	email julianvmodesto@gmail.com
+	http_port {$PORT}
+	auto_https off
 }
 
 :{$PORT} {
-  @redir_hosts {
-    host julianvmodesto.dev www.julianvmodesto.dev julianmodesto.com www.julianmodesto.com julianvmodesto.com
-  }
-  redir @redir_hosts https://www.julianvmodesto.com{uri}
+	@redir_hosts {
+		host julianvmodesto.dev www.julianvmodesto.dev julianmodesto.com www.julianmodesto.com julianvmodesto.com
+	}
+	redir @redir_hosts https://www.julianvmodesto.com{uri}
 
-  root * /site
-  file_server
-  
-  rewrite /now /blog/now/index.html
-  # try_files is a rewrite rule
-  try_files {path} {path}/
-  
-  encode zstd gzip
-  header Cache-Control max-age=3600
+	root * /site
+	file_server
 
-  header {
-    # disable clients from sniffing the media type
-    X-Content-Type-Options nosniff
+	rewrite /now /blog/now/index.html
+	# try_files is a rewrite rule
+	try_files {path} {path}/
 
-    # clickjacking protection
-    X-Frame-Options DENY
-    Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+	encode zstd gzip
+	header Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 
-    # isolate browsing context from cross-origin openers
-    Cross-Origin-Opener-Policy same-origin-allow-popups
+	header {
+		# disable clients from sniffing the media type
+		X-Content-Type-Options nosniff
 
-    # restrict unused browser features
-    Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		# clickjacking protection
+		X-Frame-Options DENY
+		Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
 
-    # send origin only on cross-origin HTTPS requests
-    Referrer-Policy strict-origin-when-cross-origin
-  }
-  
-  log {
-    output stdout
-  }
+		# isolate browsing context from cross-origin openers
+		Cross-Origin-Opener-Policy same-origin-allow-popups
+
+		# restrict unused browser features
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+
+		# send origin only on cross-origin HTTPS requests
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	handle_errors {
+		@404 expression `{err.status_code} == 404`
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+	}
+
+	log {
+		output stdout
+	}
 }
 
 :8888 {
-  respond / 200
-  log {
-    output discard
-  }
+	respond / 200
+	log {
+		output discard
+	}
 }

@@ -22,7 +22,7 @@ test('serves blog, now rewrite, and RSS feed with security headers', async ({ re
   const rssBody = await rss.text();
   expect(rssBody).toContain('<rss');
   expect(rssBody).toContain('<link>https://www.julianvmodesto.com/blog/now/</link>');
-  expect(rssBody).toContain('What I&#39;m Doing Right Now');
+  expect(rssBody).toContain('What I&#39;m doing /now');
 });
 
 test('renders semantic HTML and navigation on /blog/', async ({ page }) => {
@@ -55,15 +55,15 @@ test('renders semantic HTML and navigation on /blog/', async ({ page }) => {
       - heading "blog" [level=1]
       - list:
         - listitem:
-          - link "What I'm Doing Right Now"
+          - link "What I'm doing /now"
   `);
 });
 
 test('renders semantic HTML on /now', async ({ page }) => {
   await page.goto('/now');
 
-  await expect(page).toHaveTitle("What I'm Doing Right Now — Julian V. Modesto");
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText("What I'm Doing Right Now");
+  await expect(page).toHaveTitle("What I'm doing /now — Julian V. Modesto");
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("What I'm doing /now");
   await expect(page.locator('article time')).toHaveAttribute('datetime', '2021-06-08');
   await expect(page.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
 });

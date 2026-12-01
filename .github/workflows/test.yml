@@ -30,6 +30,9 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Verify legacy Docker build (Cloud Build compatibility)
+        run: DOCKER_BUILDKIT=0 docker build -t julianvmodesto-legacy-check .
+
       - name: Run Playwright tests
         run: npm test
 

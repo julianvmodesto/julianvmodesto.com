@@ -18,7 +18,16 @@ test('serves expected Caddy security and caching headers', async ({ request }) =
   expect(headers['cross-origin-opener-policy']).toBe('same-origin-allow-popups');
   expect(headers['permissions-policy']).toBe('camera=(), geolocation=(), microphone=()');
   expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
-  expect(headers['cache-control']).toBe('max-age=3600');
+  expect(headers['cache-control']).toBe('public, max-age=3600, stale-while-revalidate=86400');
+});
+
+test('serves custom 404 page for unknown paths', async ({ page }) => {
+  const response = await page.goto('/this-page-does-not-exist');
+  expect(response.status()).toBe(404);
+  await expect(page).toHaveTitle('404 — Julian V. Modesto');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('404');
+  await expect(page.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog/');
 });
 
 test('renders semantic HTML, metadata, and speculation rules', async ({ page }) => {
@@ -42,7 +51,7 @@ test('renders semantic HTML, metadata, and speculation rules', async ({ page }) 
     ],
   });
 
-  await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog');
+  await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog/');
   await expect(page.getByRole('link', { name: 'now' })).toHaveAttribute('href', '/now');
 
   await expect(page.locator('main')).toMatchAriaSnapshot(`
