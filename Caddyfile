@@ -8,12 +8,13 @@
 	@redir_hosts {
 		host julianvmodesto.dev www.julianvmodesto.dev julianmodesto.com www.julianmodesto.com julianvmodesto.com
 	}
-	redir @redir_hosts https://www.julianvmodesto.com{uri}
+	redir @redir_hosts https://www.julianvmodesto.com{uri} permanent
 
 	root * /site
 	file_server
 
-	rewrite /now /blog/now/index.html
+	@now path /now /now/
+	rewrite @now /blog/now/index.html
 	# try_files is a rewrite rule
 	try_files {path} {path}/
 
@@ -39,6 +40,7 @@
 	}
 
 	handle_errors {
+		header Cache-Control "no-store"
 		@404 expression `{err.status_code} == 404`
 		handle @404 {
 			rewrite * /404.html
@@ -48,12 +50,5 @@
 
 	log {
 		output stdout
-	}
-}
-
-:8888 {
-	respond / 200
-	log {
-		output discard
 	}
 }

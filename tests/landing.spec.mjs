@@ -21,13 +21,23 @@ test('serves expected Caddy security and caching headers', async ({ request }) =
   expect(headers['cache-control']).toBe('public, max-age=3600, stale-while-revalidate=86400');
 });
 
-test('serves custom 404 page for unknown paths', async ({ page }) => {
+test('serves custom 404 page with no-store Cache-Control for unknown paths', async ({ page }) => {
   const response = await page.goto('/this-page-does-not-exist');
   expect(response.status()).toBe(404);
+  expect(response.headers()['cache-control']).toBe('no-store');
   await expect(page).toHaveTitle('404 — Julian V. Modesto');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('404');
   await expect(page.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('href', '/blog/');
+});
+
+test('permanently redirects alternate domains to www.julianvmodesto.com', async ({ request }) => {
+  const response = await request.get('/blog/', {
+    headers: { Host: 'julianvmodesto.com' },
+    maxRedirects: 0,
+  });
+  expect(response.status()).toBe(301);
+  expect(response.headers()['location']).toBe('https://www.julianvmodesto.com/blog/');
 });
 
 test('serves robots.txt pointing to blog sitemap', async ({ request }) => {
