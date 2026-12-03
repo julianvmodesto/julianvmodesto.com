@@ -11,7 +11,7 @@ run: bake_image push_image
 		--image $(IMAGE) \
 		--region us-central1 \
 		--cpu 1 \
-		--memory 256Mi \
+		--memory 512Mi \
 		--min-instances 0 \
 		--max-instances 3 \
 		--concurrency 100 \

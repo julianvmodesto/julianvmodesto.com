@@ -60,7 +60,7 @@ jobs:
           --region "$RUN_REGION" \
           --image "$RUN_REGION-docker.pkg.dev/$PROJECT_ID/$SERVICE_NAME/$SERVICE_NAME:$GITHUB_SHA" \
           --cpu 1 \
-          --memory 256Mi \
+          --memory 512Mi \
           --min-instances 0 \
           --max-instances 3 \
           --concurrency 100 \
