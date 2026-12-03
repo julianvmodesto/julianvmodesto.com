@@ -9,8 +9,13 @@ push_image:
 run: bake_image push_image
 	gcloud run deploy julianvmodesto-web \
 		--image $(IMAGE) \
-		--platform managed \
-		--region us-central1
+		--region us-central1 \
+		--cpu 1 \
+		--memory 256Mi \
+		--min-instances 0 \
+		--max-instances 3 \
+		--concurrency 100 \
+		--allow-unauthenticated
 
 clean:
 	gcloud run revisions list \
