@@ -7,7 +7,7 @@
 
 :{$PORT} {
 	@redir_hosts {
-		host julianvmodesto.dev www.julianvmodesto.dev julianmodesto.com www.julianmodesto.com julianvmodesto.com
+		host julianmodesto.com www.julianmodesto.com julianvmodesto.com
 	}
 	redir @redir_hosts https://www.julianvmodesto.com{uri} permanent
 
