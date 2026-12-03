@@ -6,7 +6,12 @@
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
     {{- $pageTitle := cond .IsHome (printf "Blog — %s" .Site.Title) (printf "%s — %s" .Title .Site.Title) }}
-    {{- $pageDesc := cond (ne .Description "") (.Description | plainify | chomp) (printf "%s blog" .Site.Title) }}
+    {{- $pageDesc := printf "%s blog" .Site.Title }}
+    {{- with .Description }}
+      {{- $pageDesc = . | plainify | chomp }}
+    {{- else with .Summary }}
+      {{- $pageDesc = . | plainify | truncate 160 | chomp }}
+    {{- end }}
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDesc }}">
     <meta name="robots" content="index, follow">
@@ -156,6 +161,11 @@
         max-inline-size: 100%;
         block-size: auto;
       }
+
+      a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
     </style>
     <script type="speculationrules">
       {
@@ -182,8 +192,9 @@
       <nav aria-label="Site">
         <ul>
           <li><a href="/">home</a></li>
-          <li><a href="/blog/">blog</a></li>
-          <li><a href="/now">now</a></li>
+          <li><a href="/blog/"{{ if .IsHome }} aria-current="page"{{ end }}>blog</a></li>
+          <li><a href="/now"{{ if eq .RelPermalink "/blog/now/" }} aria-current="page"{{ end }}>now</a></li>
+          <li><a href="/blog/index.xml">rss</a></li>
         </ul>
       </nav>
     </header>
