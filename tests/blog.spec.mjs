@@ -49,7 +49,11 @@ test('renders semantic HTML and navigation on /blog/', async ({ page }) => {
             - link "blog"
           - listitem:
             - link "now"
+          - listitem:
+            - link "rss"
   `);
+  await expect(page.getByRole('link', { name: 'blog' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'rss' })).toHaveAttribute('href', '/blog/index.xml');
 
   await expect(page.locator('main')).toMatchAriaSnapshot(`
     - main:
@@ -72,6 +76,23 @@ test('renders semantic HTML on /now', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What I'm doing /now");
   await expect(page.locator('article time')).toHaveAttribute('datetime', '2021-06-08');
   await expect(page.getByRole('link', { name: 'home' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'now', exact: true }).first()).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+});
+
+test('reflows without horizontal overflow at 320px viewport width (WCAG 1.4.10)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const path of ['/', '/blog/', '/now']) {
+    await page.goto(path);
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(hasOverflow, `unexpected horizontal overflow on ${path}`).toBe(false);
+  }
 });
 
 const routes = [
