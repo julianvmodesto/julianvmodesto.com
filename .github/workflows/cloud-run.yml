@@ -59,5 +59,9 @@ jobs:
           --quiet \
           --region "$RUN_REGION" \
           --image "$RUN_REGION-docker.pkg.dev/$PROJECT_ID/$SERVICE_NAME/$SERVICE_NAME:$GITHUB_SHA" \
-          --platform "managed" \
+          --cpu 1 \
+          --memory 256Mi \
+          --min-instances 0 \
+          --max-instances 3 \
+          --concurrency 100 \
           --allow-unauthenticated
