@@ -1,4 +1,4 @@
-FROM ghcr.io/gohugoio/hugo:v0.171.0 AS hugo
+FROM ghcr.io/gohugoio/hugo:v0.172.4 AS hugo
 
 COPY --chown=hugo:hugo blog /tmp/src
 WORKDIR /tmp/src
